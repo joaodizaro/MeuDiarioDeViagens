@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">MeuDiarioDeViagens</string>
+    <string name="app_name">Meu Diário de Viagens</string>
+    <string name="btnCadastrar">Nova viagem</string>
+    <string name="btnModificar">Salvar</string>
 </resources>

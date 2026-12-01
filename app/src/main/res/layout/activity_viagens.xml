@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:id="@+id/linearLayout"
+    tools:context=".Viagens">
+
+    <EditText
+        android:id="@+id/localViagem"
+        android:layout_width="match_parent"
+        android:hint="Local visitado"
+        android:layout_height="50dp" />
+    <EditText
+        android:id="@+id/observacoesViagem"
+        android:layout_width="match_parent"
+        android:hint="Observações da viagem"
+        android:inputType="textMultiLine"
+        android:gravity="top"
+        android:layout_height="120dp" />
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnModificar"
+        android:text="@string/btnModificar"/>
+
+</LinearLayout>
