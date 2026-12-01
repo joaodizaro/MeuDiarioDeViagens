@@ -30,8 +30,19 @@
     <ImageView
         android:id="@+id/imgFoto"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
+        android:layout_height="160dp"
         android:scaleType="fitCenter" />
+    <Button
+        android:id="@+id/btnGps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pegar localização" />
+    <TextView
+        android:id="@+id/txtLocalizacao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:text="Localização: não capturada" />
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
