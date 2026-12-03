@@ -7,4 +7,6 @@
     <string name="hintLocal">Local visitado</string>
     <string name="hintObservacoes">Observações da viagem</string>
     <string name="semLocalizacao">Localização: não capturada</string>
+    <string name="btnMapa">Ver no mapa</string>
+    <string name="tituloMapa">Mapa de viagens</string>
 </resources>
