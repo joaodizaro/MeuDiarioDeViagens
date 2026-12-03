@@ -40,6 +40,7 @@ public class Viagens extends AppCompatActivity implements LocationListener {
     EditText txtLocalViagem;
     EditText txtObservacoesViagem;
     TextView txtLocalizacao;
+    TextView txtTituloTela;
     Button btnModificar;
     Button btnFoto;
     Button btnGps;
@@ -75,6 +76,7 @@ public class Viagens extends AppCompatActivity implements LocationListener {
         txtLocalViagem       = (EditText) findViewById(R.id.localViagem);
         txtObservacoesViagem = (EditText) findViewById(R.id.observacoesViagem);
         txtLocalizacao       = (TextView) findViewById(R.id.txtLocalizacao);
+        txtTituloTela        = (TextView) findViewById(R.id.txtTituloTela);
         btnModificar         = (Button)   findViewById(R.id.btnModificar);
         btnFoto              = (Button)   findViewById(R.id.btnFoto);
         btnGps               = (Button)   findViewById(R.id.btnGps);
@@ -85,6 +87,7 @@ public class Viagens extends AppCompatActivity implements LocationListener {
         if(editarViagemModel != null){
             //alterar
             btnModificar.setText("Atualizar");
+            txtTituloTela.setText("Editar viagem");
             txtLocalViagem.setText(editarViagemModel.getLocal());
             txtObservacoesViagem.setText(editarViagemModel.getObservacoes());
             //copio o objeto inteiro para não perder data, foto e GPS
@@ -96,6 +99,7 @@ public class Viagens extends AppCompatActivity implements LocationListener {
         }else{
             //salvar
             btnModificar.setText("Cadastrar");
+            txtTituloTela.setText("Nova viagem");
             //a data de hoje entra automaticamente
             SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
             viagemModel.setData(formato.format(new Date()));
@@ -147,8 +151,10 @@ public class Viagens extends AppCompatActivity implements LocationListener {
                 viagemModel.setObservacoes(observacoes);
                 if(btnModificar.getText().toString().toUpperCase().equals("CADASTRAR")){
                     viagemDAO.salvarViagem(viagemModel);
+                    Toast.makeText(Viagens.this, "Viagem salva!", Toast.LENGTH_SHORT).show();
                 }else{
                     viagemDAO.alterarViagem(viagemModel);
+                    Toast.makeText(Viagens.this, "Viagem atualizada!", Toast.LENGTH_SHORT).show();
                 }
                 viagemDAO.close();
                 finish();
