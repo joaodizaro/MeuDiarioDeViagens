@@ -12,6 +12,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 
@@ -97,6 +98,7 @@ public class MainActivity extends AppCompatActivity {
                 viagemDAO.deletarViagem(viagemModel);
                 viagemDAO.close();
                 carregarListaViagens();
+                Toast.makeText(MainActivity.this, "Viagem excluída", Toast.LENGTH_SHORT).show();
                 return true;
             }
         });

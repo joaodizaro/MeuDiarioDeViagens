@@ -83,6 +83,13 @@ public class ViagemModel implements Serializable {
     //é o que aparece escrito em cada item da lista
     @Override
     public String toString() {
-        return local + " - " + data;
+        String info = local + "\n" + data;
+        if(latitude != 0 || longitude != 0){
+            info += "  •  GPS";
+        }
+        if(caminhoFoto != null && !caminhoFoto.isEmpty()){
+            info += "  •  Foto";
+        }
+        return info;
     }
 }
