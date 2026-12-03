@@ -29,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
     ViagemModel viagemModel;
     ArrayAdapter adapter;
     Button btnCadastrar;
+    Button btnMapa;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +44,14 @@ public class MainActivity extends AppCompatActivity {
                 //de onde estou para onde vou
                 Intent intent = new Intent(MainActivity.this, Viagens.class);
                 startActivity(intent); //abre a tela de cadastro
+            }
+        });
+        btnMapa = (Button) findViewById(R.id.btnMapa);
+        btnMapa.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(MainActivity.this, MapaViagens.class);
+                startActivity(intent); //abre a tela do mapa
             }
         });
         lstViagens = (ListView) findViewById(R.id.listaViagens);

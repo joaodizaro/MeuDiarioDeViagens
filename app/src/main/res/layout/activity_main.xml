@@ -29,6 +29,17 @@
         android:textColor="#FFFFFF"
         app:backgroundTint="@color/azul_viagem"
         app:cornerRadius="12dp" />
+    <Button
+        android:id="@+id/btnMapa"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/btnMapa"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="@color/verde_gps"
+        app:cornerRadius="12dp" />
     <ListView
         android:id="@+id/listaViagens"
         android:layout_width="match_parent"
