@@ -6,18 +6,38 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/fundo_tela"
     android:fitsSystemWindows="true"
     android:id="@+id/linearLayout"
     tools:context=".MainActivity">
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/azul_escuro"
+        android:padding="20dp"
+        android:text="@string/app_name"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" />
     <Button
         android:id="@+id/btnCadastrar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/btnCadastrar" />
+        android:layout_height="56dp"
+        android:layout_margin="16dp"
+        android:text="@string/btnCadastrar"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="@color/azul_viagem"
+        app:cornerRadius="12dp" />
     <ListView
         android:id="@+id/listaViagens"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_campo"
+        android:divider="@color/borda_campo"
+        android:dividerHeight="1dp" />
 
 </LinearLayout>

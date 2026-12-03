@@ -1,5 +1,10 @@
 <resources>
     <string name="app_name">Meu Diário de Viagens</string>
-    <string name="btnCadastrar">Nova viagem</string>
+    <string name="btnCadastrar">+ Nova viagem</string>
     <string name="btnModificar">Salvar</string>
+    <string name="btnFoto">Tirar foto</string>
+    <string name="btnGps">Pegar localização</string>
+    <string name="hintLocal">Local visitado</string>
+    <string name="hintObservacoes">Observações da viagem</string>
+    <string name="semLocalizacao">Localização: não capturada</string>
 </resources>

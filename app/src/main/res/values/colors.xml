@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="azul_viagem">#1E6FD9</color>
+    <color name="azul_escuro">#0F3D7A</color>
+    <color name="fundo_tela">#F2F5FA</color>
+    <color name="texto_principal">#1F2937</color>
+    <color name="texto_secundario">#6B7280</color>
+    <color name="borda_campo">#CBD5E1</color>
+    <color name="verde_gps">#2E9E6B</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

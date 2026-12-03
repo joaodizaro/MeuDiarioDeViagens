@@ -17,6 +17,7 @@ import java.util.ArrayList;
 
 import br.edu.uemg.meudiariodeviagens.DAO.ViagemDAO;
 import br.edu.uemg.meudiariodeviagens.Model.ViagemModel;
+import androidx.appcompat.app.AppCompatDelegate;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -30,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
