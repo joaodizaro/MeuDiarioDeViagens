@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35874964/README.md)
 # Meu Diário de Viagens
 
 ### Diário de viagens em Android nativo, com foto, localização GPS e mapa
