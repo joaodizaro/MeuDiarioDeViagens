@@ -2,8 +2,11 @@ package br.edu.uemg.meudiariodeviagens;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.FileProvider;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.MenuItem;
@@ -14,11 +17,11 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
 
+import java.io.File;
 import java.util.ArrayList;
 
 import br.edu.uemg.meudiariodeviagens.DAO.ViagemDAO;
 import br.edu.uemg.meudiariodeviagens.Model.ViagemModel;
-import androidx.appcompat.app.AppCompatDelegate;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -91,6 +94,31 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    //monta o texto (e a foto, se tiver) e abre a lista de aplicativos para enviar
+    public void compartilharViagem(ViagemModel viagem){
+        String texto = "Viagem: " + viagem.getLocal() + "\nData: " + viagem.getData()
+                + "\n" + viagem.getObservacoes();
+        if(viagem.getLatitude() != 0 || viagem.getLongitude() != 0){
+            texto += "\nLocalização: https://www.openstreetmap.org/?mlat=" + viagem.getLatitude()
+                    + "&mlon=" + viagem.getLongitude() + "#map=15/" + viagem.getLatitude()
+                    + "/" + viagem.getLongitude();
+        }
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.putExtra(Intent.EXTRA_TEXT, texto);
+        String caminho = viagem.getCaminhoFoto();
+        if(caminho != null && !caminho.isEmpty() && new File(caminho).exists()){
+            //com foto: entrego o arquivo pelo FileProvider
+            Uri uriFoto = FileProvider.getUriForFile(MainActivity.this,
+                    "br.edu.uemg.meudiariodeviagens.fileprovider", new File(caminho));
+            intent.setType("image/jpeg");
+            intent.putExtra(Intent.EXTRA_STREAM, uriFoto);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        }else{
+            intent.setType("text/plain");
+        }
+        startActivity(Intent.createChooser(intent, "Compartilhar viagem"));
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -99,10 +127,26 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        MenuItem menuShare = menu.add("Compartilhar viagem");
+        menuShare.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(@NonNull MenuItem menuItem) {
+                compartilharViagem(viagemModel);
+                return true;
+            }
+        });
         MenuItem menuDelete = menu.add("Deletar viagem");
         menuDelete.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(@NonNull MenuItem menuItem) {
+                //apago o arquivo da foto antes de apagar a viagem
+                String caminho = viagemModel.getCaminhoFoto();
+                if(caminho != null && !caminho.isEmpty()){
+                    File arquivoFoto = new File(caminho);
+                    if(arquivoFoto.exists()){
+                        arquivoFoto.delete();
+                    }
+                }
                 viagemDAO = new ViagemDAO(MainActivity.this);
                 viagemDAO.deletarViagem(viagemModel);
                 viagemDAO.close();
