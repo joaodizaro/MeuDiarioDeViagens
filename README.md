@@ -17,7 +17,7 @@
 
 O **Meu Diário de Viagens** é o trabalho final individual da disciplina de **Programação III** (Sistemas de Informação, UEMG, Unidade Passos). Entre os temas sugeridos no enunciado, a escolha foi o **Diário de viagens**, e a pergunta que guiou o projeto foi: **como registrar os lugares visitados de um jeito simples, com foto, localização e anotações, e depois rever tudo no mapa?**
 
-O aplicativo permite cadastrar uma viagem com o nome do local, observações, uma foto tirada na hora e as coordenadas do GPS. A data é registrada automaticamente. As viagens aparecem em uma lista, podem ser editadas ou excluídas e também podem ser vistas em um mapa, com um marcador em cada lugar que teve a localização capturada. Tudo é guardado em SQLite, e as fotos ficam no armazenamento privado do aparelho.
+O aplicativo permite cadastrar uma viagem com o nome do local, observações, uma foto tirada na hora e as coordenadas do GPS. A data é registrada automaticamente. As viagens aparecem em uma lista, podem ser editadas, excluídas ou compartilhadas com outros aplicativos e também podem ser vistas em um mapa, com um marcador em cada lugar que teve a localização capturada. Tudo é guardado em SQLite, e as fotos ficam no armazenamento privado do aparelho.
 
 O projeto percorre o ciclo completo de um app nativo: modelagem de dados (Model e DAO), persistência com `SQLiteOpenHelper`, permissões em tempo de execução, uso da câmera e do GPS, mapa com a biblioteca osmdroid e uma interface em Views tradicionais, com identidade visual própria.
 
@@ -27,13 +27,15 @@ O projeto percorre o ciclo completo de um app nativo: modelagem de dados (Model 
 
 | Entrega | Descrição | Status |
 | --- | --- | --- |
-| CRUD de viagens | Cadastro, listagem, edição e exclusão com SQLite (Model e DAO) | Concluído |
+| CRUD de viagens | Cadastro, listagem, edição e exclusão (que também apaga o arquivo da foto) com SQLite (Model e DAO) | Concluído |
 | Foto da viagem | Câmera do sistema com `FileProvider`, foto salva no armazenamento do app e mostrada no formulário com a rotação corrigida | Concluído |
 | Localização GPS | Botão que pede a permissão e captura latitude e longitude pelo `LocationManager` | Concluído |
 | Mapa das viagens | Tela com osmdroid e um marcador para cada viagem que tem GPS | Concluído |
 | Validação e mensagens | Campos obrigatórios com aviso no próprio campo e `Toast` ao salvar, atualizar e excluir | Concluído |
 | Identidade visual | Paleta própria, cabeçalho, campos com borda arredondada, botões coloridos e tela de cadastro com rolagem | Concluído |
 | Lista informativa | Cada item mostra local, data e se a viagem tem foto e GPS | Concluído |
+| Compartilhamento | Menu de contexto com **Compartilhar viagem**: envia texto, link do local no mapa e a foto por qualquer aplicativo instalado | Concluído |
+| Ícone do aplicativo | Ícone adaptativo próprio, gerado com o Image Asset do Android Studio | Concluído |
 
 ---
 
@@ -63,7 +65,7 @@ O projeto percorre o ciclo completo de um app nativo: modelagem de dados (Model 
 
 | Requisito do enunciado | Como o app atende |
 | --- | --- |
-| Aplicação Java com os recursos vistos em aula | Activities, `ListView` com `ArrayAdapter`, `SQLiteOpenHelper` com Model e DAO, `Intent` com objeto `Serializable`, menu de contexto, `Toast`, permissões em tempo de execução, câmera com `FileProvider`, `LocationManager` e osmdroid, no mesmo padrão dos projetos da disciplina |
+| Aplicação Java com os recursos vistos em aula | Activities, `ListView` com `ArrayAdapter`, `SQLiteOpenHelper` com Model e DAO, `Intent` com objeto `Serializable`, menu de contexto, `Toast`, `Intent` de compartilhamento, permissões em tempo de execução, câmera com `FileProvider`, `LocationManager` e osmdroid, no mesmo padrão dos projetos da disciplina |
 | Usar recursos do equipamento (giroscópio, câmera, microfone, GPS, internet) | **Câmera** (foto da viagem), **GPS** (latitude e longitude) e **internet** (mapa osmdroid, que baixa os mapas do OpenStreetMap) |
 | Tema à escolha: Diário de viagens | Registrar locais visitados com fotografia, localização GPS, data e observações |
 | Entrega via GitHub, individual | Repositório [joaodizaro/MeuDiarioDeViagens](https://github.com/joaodizaro/MeuDiarioDeViagens) |
@@ -95,7 +97,7 @@ Persistência
 Lista de viagens (MainActivity)
    ├── "+ Nova viagem" ................ Viagens (modo cadastro)
    ├── toque em uma viagem ............ Viagens (modo edição, objeto enviado por Intent)
-   ├── toque longo em uma viagem ...... menu "Deletar viagem"
+   ├── toque longo em uma viagem ...... menu "Compartilhar viagem" e "Deletar viagem"
    └── "Ver no mapa" .................. MapaViagens
 ```
 
@@ -131,10 +133,12 @@ Mapa com um marcador em cada viagem que tem localização salva.
 | `ListView` e `ArrayAdapter` | Lista de viagens e menu de contexto para exclusão |
 | Câmera do sistema e `FileProvider` | Foto da viagem salva em arquivo, sem expor o caminho |
 | `LocationManager` | Latitude e longitude pelo GPS |
+| `Intent` (`ACTION_SEND`) e seletor de aplicativos | Compartilhamento do texto e da foto da viagem |
 | osmdroid 6.1.10 (OpenStreetMap) | Mapa com marcadores das viagens |
 | `ExifInterface` | Leitura da rotação da foto, para exibi-la em pé |
 | Material Components | Botões arredondados e tema do aplicativo |
 | XML (`shape`, cores e strings) | Identidade visual: fundos dos campos, paleta e textos |
+| Image Asset (ícone adaptativo) | Ícone do aplicativo na tela inicial |
 
 ---
 
@@ -159,6 +163,7 @@ MeuDiarioDeViagens/
 │       └── res/
 │           ├── layout/    # activity_main, activity_viagens, activity_mapa
 │           ├── drawable/  # bg_campo, bg_foto
+│           ├── mipmap-*/  # ícone do aplicativo
 │           ├── values/    # colors, strings, themes
 │           └── xml/       # file_paths.xml (FileProvider)
 ├── screenshots/            # capturas de tela usadas neste README
@@ -207,6 +212,7 @@ As colunas de latitude, longitude e foto já existem desde a primeira versão do
 | Foto confirmada | O caminho do arquivo é guardado na viagem e a imagem é mostrada na tela |
 | Exibição | A imagem é reduzida para não pesar na memória e girada conforme a informação de rotação gravada no arquivo (`ExifInterface`) |
 | Abrir uma viagem já salva | A foto é carregada novamente a partir do caminho salvo no banco |
+| Excluir a viagem | O arquivo da foto é apagado do armazenamento do app antes de o registro sair do banco |
 
 ### Localização GPS
 
@@ -221,7 +227,13 @@ As colunas de latitude, longitude e foto já existem desde a primeira versão do
 ### Lista de viagens
 
 - Cada item mostra o local, a data e, quando existirem, as indicações **GPS** e **Foto**.
-- Tocar abre a edição. Segurar o dedo abre o menu de contexto com **Deletar viagem**, e um `Toast` confirma a exclusão.
+- Tocar abre a edição. Segurar o dedo abre o menu de contexto com **Compartilhar viagem** e **Deletar viagem**. A exclusão apaga também o arquivo da foto, e um `Toast` confirma a ação.
+
+### Compartilhamento
+
+- No menu de contexto, **Compartilhar viagem** monta uma mensagem com o local, a data, as observações e, quando há GPS, um link do OpenStreetMap com as coordenadas.
+- Se a viagem tem foto, a imagem segue junto, entregue ao outro aplicativo pelo `FileProvider`. Sem foto, vai só o texto.
+- O envio usa um `Intent` `ACTION_SEND` com o seletor do sistema, então funciona com mensagens, e-mail e redes sociais.
 
 ### Mapa
 
@@ -255,11 +267,13 @@ O app **não** declara a permissão de câmera: ele abre a câmera do próprio s
 | Foto salva em arquivo e só o caminho no banco | Evita guardar imagens grandes no SQLite e deixa a leitura da lista rápida |
 | Fotos no armazenamento privado do app (`getExternalFilesDir`) | Não exige permissão de armazenamento e evita problemas de Scoped Storage |
 | `FileProvider` | Entrega à câmera um endereço seguro do arquivo, sem a exceção de exposição de URI |
+| Compartilhamento por `ACTION_SEND` | Reaproveita o `FileProvider` já usado na câmera e deixa o usuário escolher o aplicativo, sem depender de nenhum serviço específico |
 | Correção de rotação com `ExifInterface` | A câmera guarda a orientação dentro do arquivo; sem a leitura, as fotos tiradas em pé apareciam deitadas. Esse recurso não foi visto em aula e foi usado apenas para corrigir esse defeito |
 | Mapa com osmdroid | É a biblioteca de mapas usada nos projetos da disciplina e não exige chave de API |
 | Marcadores só para viagens com GPS | A coordenada 0, 0 indica que a localização não foi capturada e não deve aparecer no mapa |
 | Tema claro fixo | A paleta foi desenhada para fundo claro; o modo escuro do aparelho deixava o texto ilegível |
 | Textos e cores em `strings.xml` e `colors.xml` | Centraliza a identidade visual e facilita ajustes |
+| Apagar a foto ao excluir a viagem | Evita arquivos órfãos acumulando no armazenamento do aparelho |
 
 ---
 
@@ -276,14 +290,15 @@ O projeto foi construído em etapas, cada uma com seus próprios commits no GitH
 | 5. Visual | Paleta de cores, cabeçalho, campos arredondados, rolagem e mensagens (`Toast`) |
 | 6. Lista | Indicação de foto e GPS em cada item e correção da rotação da foto |
 | 7. Mapa | Biblioteca osmdroid, permissão de internet, tela do mapa e botão de acesso |
+| 8. Acabamento | Compartilhamento da viagem, remoção da foto ao excluir, ícone próprio e capturas de tela no README |
 
 ---
 
 ## Limitações Conhecidas
 
 - **Uma foto por viagem:** tirar outra foto substitui o caminho guardado, e o arquivo antigo continua no armazenamento do app.
-- **Exclusão não apaga a foto:** ao deletar uma viagem, o registro sai do banco, mas o arquivo da imagem permanece na pasta do app.
 - **Sem confirmação antes de excluir:** o toque longo seguido de "Deletar viagem" apaga direto.
+- **Link no compartilhamento:** o endereço enviado abre o OpenStreetMap no navegador de quem recebe e depende de internet.
 - **GPS depende do ambiente:** a localização é pedida ao provedor GPS, então em locais fechados pode demorar ou não retornar. O texto fica em "Buscando localização..." até a posição chegar.
 - **Localização não editável à mão:** a coordenada vem sempre do GPS, e não há escolha do local pelo mapa.
 - **Mapa depende de internet:** sem conexão, os marcadores aparecem sobre um fundo sem as imagens do mapa.
@@ -317,19 +332,19 @@ O projeto foi construído em etapas, cada uma com seus próprios commits no GitH
 3. Salvar e ver a viagem na lista, com as indicações de GPS e foto.
 4. Tocar na viagem, conferir a foto e as coordenadas, alterar um texto e atualizar.
 5. Tocar em **Ver no mapa** (com internet) e conferir o marcador do local.
-6. Segurar o dedo em uma viagem de teste e escolher **Deletar viagem**.
+6. Segurar o dedo em uma viagem e escolher **Compartilhar viagem** para enviar por outro aplicativo.
+7. Segurar o dedo em uma viagem de teste e escolher **Deletar viagem**.
 
 ---
 
 ## Possíveis Melhorias Futuras
 
 - Confirmação antes de excluir uma viagem.
-- Apagar o arquivo da foto ao excluir a viagem ou ao trocar a foto.
+- Apagar o arquivo da foto antiga ao trocar a foto de uma viagem.
 - Várias fotos por viagem e miniatura na lista.
 - Busca por local e filtros por data.
 - Abrir o mapa já focado na viagem escolhida.
 - Escolher o local tocando no mapa, sem depender do GPS.
-- Compartilhar uma viagem com outros aplicativos.
 - Backup e sincronização em nuvem.
 - Migrações de banco que preservem os dados entre versões.
 - Layout para paisagem e tablets.
