@@ -24,6 +24,9 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -169,7 +172,33 @@ public class Viagens extends AppCompatActivity implements LocationListener {
         }
         BitmapFactory.Options opcoes = new BitmapFactory.Options();
         opcoes.inSampleSize = 4; //diminui a foto para não pesar na memória
-        imgFoto.setImageBitmap(BitmapFactory.decodeFile(caminho, opcoes));
+        Bitmap foto = BitmapFactory.decodeFile(caminho, opcoes);
+        if(foto == null){
+            return; //mato a execução do metodo
+        }
+        try{
+            //a câmera guarda a rotação da foto dentro do arquivo
+            ExifInterface exif = new ExifInterface(caminho);
+            int orientacao = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION,
+                    ExifInterface.ORIENTATION_NORMAL);
+            int graus = 0;
+            if(orientacao == ExifInterface.ORIENTATION_ROTATE_90){
+                graus = 90;
+            }else if(orientacao == ExifInterface.ORIENTATION_ROTATE_180){
+                graus = 180;
+            }else if(orientacao == ExifInterface.ORIENTATION_ROTATE_270){
+                graus = 270;
+            }
+            if(graus != 0){
+                Matrix matrix = new Matrix();
+                matrix.postRotate(graus);
+                foto = Bitmap.createBitmap(foto, 0, 0,
+                        foto.getWidth(), foto.getHeight(), matrix, true);
+            }
+        }catch (Exception e){
+            //se não conseguir ler a rotação, mostra a foto do jeito que está
+        }
+        imgFoto.setImageBitmap(foto);
     }
 
     public void pegarLocalizacao(){
